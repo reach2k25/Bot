@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section container">
+  <div class="section-title">
+    <div>
+      <h2>{{ t.about_title }}</h2>
+      <p>{{ t.about_subtitle }}</p>
+    </div>
+  </div>
+  <div class="container info-grid">
+    <div class="info-card">
+      <h4>{{ t.our_story }}</h4>
+      <p>{{ t.story_text }}</p>
+    </div>
+    <div class="info-card">
+      <h4>{{ t.our_mission }}</h4>
+      <p>{{ t.mission_text }}</p>
+    </div>
+    <div class="info-card">
+      <h4>{{ t.our_team }}</h4>
+      <p>{{ t.team_text }}</p>
+    </div>
+  </div>
+  <div class="container team-grid" style="margin-top:1.6rem;">
+    <div class="team-card">
+      <img class="team-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Barista Anna">
+      <h4>Anna</h4>
+      <p>Head barista and flavor curator</p>
+    </div>
+    <div class="team-card">
+      <img class="team-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" alt="Barista Liam">
+      <h4>Liam</h4>
+      <p>Quality coffee specialist</p>
+    </div>
+    <div class="team-card">
+      <img class="team-avatar" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Barista Zoe">
+      <h4>Zoe</h4>
+      <p>Customer service lead</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

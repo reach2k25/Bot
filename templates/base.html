@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Queue Coffee Pre-Order</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body data-lang="{{ current_lang }}">
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="/">
+        <div class="brand-logo">
+          <img src="/static/images/Logo.jpg" alt="Quick Queue Logo">
+        </div>
+        <div>
+          <div class="brand-name">Quick Queue</div>
+          <div style="font-size:.82rem; color: var(--muted);">Coffee Pre-Order</div>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="nav-link">{{ t.nav_home }}</a>
+        <a href="/about" class="nav-link">{{ t.nav_about }}</a>
+        <a href="/drinks" class="nav-link">{{ t.nav_drinks }}</a>
+        <a href="/contact" class="nav-link">{{ t.nav_contact }}</a>
+      </nav>
+      <button class="menu-toggle" id="mobileMenuToggle">☰</button>
+      <div class="search-bar">
+        <span>🔎</span>
+        <input type="search" placeholder="{{ t.search_placeholder }}" id="heroSearch">
+      </div>
+      <div class="nav-actions">
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <a class="action-button lang-toggle" href="{{ url_for('set_language', lang='en', next=request.path) }}">EN</a>
+          <a class="action-button lang-toggle" href="{{ url_for('set_language', lang='km', next=request.path) }}">KH</a>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <button class="action-button" id="cartToggleButton">🛒 {{ t.cart }} <span class="badge cart-count">{{ cart_count }}</span></button>
+          <button class="action-button" id="themeToggle">🌙</button>
+          <div class="dropdown">
+            <button class="action-button dropdown-toggle">👤 {{ t.account }}</button>
+            <div class="dropdown-menu">
+              {% if get_current_user() %}
+              <a href="/profile">{{ t.view_profile }}</a>
+              <a href="/orders">{{ t.my_orders }}</a>
+              <a href="#drinksSection">{{ t.favorites }}</a>
+              <a href="/logout">{{ t.logout }}</a>
+              {% else %}
+              <a href="/login">{{ t.login }}</a>
+              <a href="/register">{{ t.register }}</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="toast show">
+      {% for category, message in messages %}
+      <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <div>
+        <h3>Your Cart</h3>
+        <p style="color: var(--muted);">Track items and checkout quickly.</p>
+      </div>
+      <button id="cartClose" style="border:none; background:none; color:var(--text); font-size:1.5rem;">×</button>
+    </div>
+    <div class="cart-body" id="cartList"></div>
+    <div class="cart-footer">
+      <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <div class="summary-row"><span>Tax</span><strong id="cartTax">$0.00</strong></div>
+      <div class="summary-row" style="font-size:1.1rem;"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="primary-action" onclick="location.href='/checkout'">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="drinkModalBackdrop">
+    <div class="modal-panel" id="drinkModalPanel">
+      <button id="modalClose"
+        style="border:none; background:none; color:var(--text); font-size:1.5rem; position:absolute; top:1.4rem; right:1.4rem;">×</button>
+      <div class="modal-grid" id="drinkModalContent">
+        <div>
+          <img id="modalDrinkImage" src="" alt="Drink image">
+        </div>
+        <div>
+          <h3 id="modalDrinkName">Drink Name</h3>
+          <p id="modalDrinkDescription">Flavor details and craft notes go here.</p>
+          <div class="tag-list" id="modalTags"></div>
+          <div class="form-group"><label>Size</label><select id="modalDrinkSize">
+              <option>Regular</option>
+              <option>Large</option>
+              <option>Extra Large</option>
+            </select></div>
+          <div class="form-group"><label>Ice Level</label><select id="modalDrinkIce">
+              <option>Normal</option>
+              <option>Light</option>
+              <option>Extra</option>
+            </select></div>
+          <div class="form-group"><label>Sugar Level</label><select id="modalDrinkSugar">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select></div>
+          <div class="form-group"><label>Extra Toppings</label><input id="modalDrinkToppings"
+              placeholder="Vanilla, Almond, Cocoa"></div>
+          <div class="quantity-control" style="margin-top:1rem;">
+            <button type="button" onclick="adjustModalQuantity(-1)">-</button>
+            <span id="modalDrinkQty">1</span>
+            <button type="button" onclick="adjustModalQuantity(1)">+</button>
+          </div>
+          <button class="primary-action" id="modalAddToCartButton" style="width:100%; margin-top:1rem;">Add to
+            Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="support-button" id="supportButton"><span>💬</span></button>
+  <div class="toast" id="toastMessage"></div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+
+</html>

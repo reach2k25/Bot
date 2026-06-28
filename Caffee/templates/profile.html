@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section container">
+  <div class="section-title">
+    <div>
+      <h2>{{ t.profile_title.format(name=user['name']) }}</h2>
+      <p>{{ t.profile_subtitle }}</p>
+    </div>
+    <button class="primary-action" onclick="location.href='/orders'">{{ t.view_orders }}</button>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>{{ t.account_info }}</h4>
+      <p>{{ t.name_label }} {{ user['name'] }}</p>
+      <p>{{ t.email }}: {{ user['email'] }}</p>
+      <p>{{ t.member_since }} {{ user['joined'] }}</p>
+    </div>
+    <div class="info-card">
+      <h4>{{ t.quick_actions }}</h4>
+      <p>{{ t.quick_actions_text }}</p>
+      <button class="primary-action" onclick="location.href='/checkout'">{{ t.quick_checkout }}</button>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-title">
+      <div>
+        <h2>{{ t.recent_orders }}</h2>
+        <p>{{ t.recent_orders_subtitle }}</p>
+      </div>
+    </div>
+    <div class="card-grid">
+      {% for order in orders[:3] %}
+      <div class="card">
+        <h3>Order #{{ order['id'] }}</h3>
+        <p>Pickup: {{ order['pickup_time'] }}</p>
+        <div class="meta">
+          <span class="price-tag">${{ '%.2f' | format(order['total']) }}</span>
+          <span class="rating">{{ order['status'] }}</span>
+        </div>
+        <p style="color: var(--muted); margin-top:1rem;">Placed {{ order['created_at'] }}</p>
+      </div>
+      {% else %}
+      <div class="contact-card">
+        <p style="color: var(--muted);">{{ t.no_orders_yet }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</section>
+{% endblock %}

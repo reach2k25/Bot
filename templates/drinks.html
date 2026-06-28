@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section container">
+  <div class="section-title">
+    <div>
+      <h2>{{ t.drink_menu_title }}</h2>
+      <p>{{ t.drink_menu_subtitle }}</p>
+    </div>
+    <button class="primary-action" onclick="location.href='#drinksGrid'">{{ t.browse_menu }}</button>
+  </div>
+  <div class="banner">
+    <div>
+      <h3>{{ t.filter_discover }}</h3>
+      <p>{{ t.filter_desc }}</p>
+    </div>
+  </div>
+</section>
+<section class="section container" id="drinksGrid">
+  <div class="info-grid" style="margin-bottom:1.8rem;">
+    <div class="info-card">
+      <h4>{{ t.categories }}</h4>
+      <div style="display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:0.8rem;">
+        {% for category in categories %}
+        <span class="tag">{{ category }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="info-card">
+      <h4>{{ t.quick_search }}</h4>
+      <p>{{ t.quick_search_desc }}</p>
+    </div>
+    <div class="info-card">
+      <h4>{{ t.best_value }}</h4>
+      <p>{{ t.best_value_desc }}</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    {% for drink in drinks %}
+    <article class="card" onclick="showDrinkDetails({{ drink['id'] }})">
+      <img src="{{ drink['image'] }}" alt="{{ drink['name'] }}">
+      <h3>{{ drink['name'] }}</h3>
+      <p>{{ drink['description'] }}</p>
+      <div class="meta">
+        <span class="price-tag">${{ '%.2f' | format(drink['price']) }}</span>
+        <span class="rating">⭐ {{ drink['rating'] }}</span>
+      </div>
+      <div class="quantity-control">
+        <button type="button" onclick="adjustLocalQuantity(this, -1)">-</button>
+        <input id="qty-{{ drink['id'] }}" type="number" value="1" min="1"
+          style="width: 45px; border:none; background:transparent; color:var(--text); text-align:center;">
+        <button type="button" onclick="adjustLocalQuantity(this, 1)">+</button>
+      </div>
+      <div class="card-actions">
+        <button type="button" onclick="addToCart({{ drink['id'] }})">{{ t.add_to_cart }}</button>
+        <div class="favorite">❤</div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Simplified homepage: hero + highlights only to avoid repeating page content -->
+<section class="main-hero container">
+  <div class="slider">
+    <div class="slider-inner" id="slideContainer"></div>
+    <div class="slider-controls" id="slideDots"></div>
+  </div>
+  <div style="margin-top:1.25rem; display:flex; gap:1rem; justify-content:center;">
+    <a class="primary-action" href="/drinks">{{ t.explore_all }}</a>
+    <a class="primary-action" href="/about">{{ t.about_title }}</a>
+    <a class="primary-action" href="/contact">{{ t.contact_title }}</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container section-title">
+    <div>
+      <h2>{{ t.popular_title }}</h2>
+      <p>{{ t.popular_subtitle }}</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <article class="card">
+      <img src="/static/images/photo_2026-05-23_13-38-56.jpg" alt="Fast Pickup">
+      <h3>Fast Pickup, Zero Wait</h3>
+      <p>Pre-order your drink, choose your pickup time, and arrive just as your order is ready.</p>
+    </article>
+    <article class="card">
+      <img src="/static/images/photo_2026-05-23_13-38-44.jpg" alt="Custom Drinks">
+      <h3>Customize Every Cup</h3>
+      <p>Adjust size, ice, sugar, and toppings with an easy order flow that remembers your choices.</p>
+    </article>
+    <article class="card">
+      <img src="/static/images/photo_2026-05-23_13-38-20.jpg" alt="Premium Ingredients">
+      <h3>Premium Ingredients</h3>
+      <p>From velvety matcha to handcrafted espresso blends, each drink is made with fresh ingredients.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container section-title">
+    <div>
+      <h2>How It Works</h2>
+      <p style="margin-top:0.5rem; color:var(--muted);">A simple three-step experience designed for busy coffee lovers.</p>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>1. Choose Your Drink</h4>
+      <p>Select from seasonal favorites or classic coffee picks with rich flavor notes.</p>
+    </div>
+    <div class="info-card">
+      <h4>2. Customize and Schedule</h4>
+      <p>Set your preferred size, sweetness, and pickup time in just a few taps.</p>
+    </div>
+    <div class="info-card">
+      <h4>3. Skip the Line</h4>
+      <p>Get notified when your order is ready and pick it up without waiting.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

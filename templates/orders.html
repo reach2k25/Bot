@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section container">
+  <div class="section-title">
+    <div>
+      <h2>{{ t.orders_title }}</h2>
+      <p>{{ t.orders_subtitle }}</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    {% for order in orders %}
+    <article class="card">
+      <h3>Order #{{ order['id'] }}</h3>
+      <p>Pickup at {{ order['pickup_time'] }} · {{ order['payment_method'] }}</p>
+      <div class="meta">
+        <span class="price-tag">${{ '%.2f' | format(order['total']) }}</span>
+        <span class="rating">{{ order['status'] }}</span>
+      </div>
+      <p style="color: var(--muted); margin-top:1rem;">Placed {{ order['created_at'] }}</p>
+    </article>
+    {% else %}
+    <div class="contact-card">
+      <p style="color: var(--muted);">{{ t.no_orders_found }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
